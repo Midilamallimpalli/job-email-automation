@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Dashboard</h2>
+
+    <h3>Add Recruiter</h3>
+    <form action="/add_recruiter" method="POST">
+        <input type="text" name="recruiter_name" placeholder="Recruiter Name" required>
+        <input type="email" name="recruiter_email" placeholder="Recruiter Email" required>
+        <input type="text" name="organization" placeholder="Organization" required>
+        <input type="text" name="job_role" placeholder="Job Role" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Recruiters</h3>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Organization</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+        {% for r in recruiters %}
+        <tr>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>{{ r[3] }}</td>
+            <td>{{ r[4] }}</td>
+            <td><a href="/send_email/{{ r[2] }}">Send Email</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
